@@ -15,10 +15,11 @@ import android.webkit.WebViewAssetLoader
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoaderCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
     private lateinit var diagnosticOverlay: TextView
