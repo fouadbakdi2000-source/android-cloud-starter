@@ -60,8 +60,16 @@ public class MainActivity extends Activity {
             @SuppressLint("NewApi")
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-                // Use correct two-parameter overload: shouldInterceptRequest(WebView, WebResourceRequest)
-                return assetLoader.shouldInterceptRequest(view, request);
+                // Use Response-based method and convert to WebResourceResponse
+                WebViewAssetLoader.Response response = assetLoader.shouldInterceptRequest(request);
+                if (response != null) {
+                    return new android.webkit.WebResourceResponse(
+                        response.mimeType,
+                        response.encoding,
+                        response.inputStream
+                    );
+                }
+                return super.shouldInterceptRequest(view, request);
             }
         });
 
