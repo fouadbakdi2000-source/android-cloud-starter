@@ -83,25 +83,13 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
-      - name: Configure Gradle Signing
+      - name: Configure Gradle Signing Properties
         run: |
-          cat > signing/config.gradle.kts << 'EOF'
-import org.gradle.api.Project
-
-(val project: Project) -> {
-    project.afterEvaluate {
-        val android = project.extensions.getByType<com.android.build.api.dsl.BaseAppModuleExtension>("android")
-        android.signingConfigs.create("release") {
-            storeFile = file("../signing/release.keystore")
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
-            keyAlias = "release"
-            keyPassword = System.getenv("KEY_PASSWORD")
-        }
-        android.buildTypes.getByName("release") {
-            signingConfig = android.signingConfigs.getByName("release")
-        }
-    }
-}
+          cat > signing.properties << 'EOF'
+storeFile=../signing/release.keystore
+storePassword=${{ secrets.KEYSTORE_PASSWORD }}
+keyAlias=release
+keyPassword=${{ secrets.KEY_PASSWORD }}
 EOF
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -111,7 +99,7 @@ EOF
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Build Release APK & AAB
-        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace -PsigningConfig=signing/config.gradle.kts
+        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
