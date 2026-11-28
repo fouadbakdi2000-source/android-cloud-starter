@@ -1,10 +1,10 @@
 #!/bin/sh
 # Gradle wrapper script - standard wrapper
-# This script downloads and runs Gradle 8.7
+# This script downloads and runs Gradle 8.9
 
 set -e
 
-GRADLE_VERSION=8.7
+GRADLE_VERSION=8.9
 GRADLE_DIST_URL=https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip
 GRADLE_USER_HOME=${GRADLE_USER_HOME:-$HOME/.gradle}
 WRAPPER_DIR=$GRADLE_USER_HOME/wrapper/dists/gradle-${GRADLE_VERSION}-bin

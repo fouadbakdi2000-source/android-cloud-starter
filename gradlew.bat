@@ -1,6 +1,6 @@
 @echo off
 rem Gradle wrapper for Windows
-set GRADLE_VERSION=8.7
+set GRADLE_VERSION=8.9
 set GRADLE_DIST_URL=https://services.gradle.org/distributions/gradle-%GRADLE_VERSION%-bin.zip
 set GRADLE_USER_HOME=%GRADLE_USER_HOME%%USERPROFILE%\.gradle
 set WRAPPER_DIR=%GRADLE_USER_HOME%\wrapper\dists\gradle-%GRADLE_VERSION%-bin
