@@ -15,7 +15,6 @@ import android.webkit.WebViewAssetLoader
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.webkit.WebViewAssetLoaderCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 
