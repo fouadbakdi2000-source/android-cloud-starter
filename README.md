@@ -1,4 +1,4 @@
-## قواعد العمل الإلز обязатель للوكيل (Agent Rules)
+## قواعد العمل الإلزامية للوكيل (Agent Rules)
 
 1. **البناء السحابي فقط:** يُمنع منعاً باتاً تشغيل `gradle` أو `npm` محلياً داخل Termux؛ كل البناء والاختبار يتم حصراً في GitHub Actions عبر أمر `gradle assembleDebug` (بدون `./gradlew`).
 2. **المراقبة وقراءة السجلات:** يُمنع استخدام `webfetch` لصفحات GitHub؛ استخدم حصراً `gh run watch` و `gh run view --log-failed` عبر Termux.
