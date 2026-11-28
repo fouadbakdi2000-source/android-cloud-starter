@@ -59,7 +59,7 @@ jobs:
         if: always()
         with:
           name: visual-test-screenshots
-          path: Output/screenshot-starter.png
+          path: Output/starter-preview.png
           retention-days: 30
 
       - name: Generate Release Keystore
