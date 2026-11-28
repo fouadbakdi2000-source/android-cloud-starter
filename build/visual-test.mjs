@@ -10,7 +10,7 @@ const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const ASSETS_DIR = join(__dirname, '..', 'app', 'src', 'main', 'assets');
 const OUTPUT_DIR = join(__dirname, '..', '..', 'Output');
 const PORT = 8765;
-const SCREENSHOT_PATH = join(OUTPUT_DIR, 'screenshot-starter.png');
+const SCREENSHOT_PATH = join(OUTPUT_DIR, 'starter-preview.png');
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
