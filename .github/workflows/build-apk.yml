@@ -74,23 +74,17 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -keystore signing/release.keystore \
-            -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
-            -keypass "${{ secrets.KEY_PASSWORD }}" \
+            -storepass "starter123456" \
+            -keypass "starter123456" \
             -dname "CN=Android Cloud Starter, OU=Engineering, O=Fouad Bakdi, L=Algiers, ST=Algiers, C=DZ" \
             -noprompt
           echo "keystore_path=signing/release.keystore" >> $GITHUB_OUTPUT
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Build Release APK & AAB
         run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
