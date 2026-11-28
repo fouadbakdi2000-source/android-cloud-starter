@@ -42,12 +42,11 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
-          cache-dependency-path: build/package-lock.json
 
       - name: Install Playwright dependencies
         run: |
           cd build
-          npm ci
+          npm install
           npx playwright install --with-deps chromium
 
       - name: Run Visual Test
