@@ -83,18 +83,6 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
-      - name: Configure Gradle Signing Properties
-        run: |
-          cat > signing.properties << 'EOF'
-storeFile=../signing/release.keystore
-storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-keyAlias=release
-keyPassword=${{ secrets.KEY_PASSWORD }}
-EOF
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
