@@ -8,7 +8,7 @@ import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const ASSETS_DIR = join(__dirname, '..', 'app', 'src', 'main', 'assets');
-const OUTPUT_DIR = join(__dirname, '..', '..', 'Output');
+const OUTPUT_DIR = join(__dirname, '..', 'Output');
 const PORT = 8765;
 const SCREENSHOT_PATH = join(OUTPUT_DIR, 'starter-preview.png');
 
