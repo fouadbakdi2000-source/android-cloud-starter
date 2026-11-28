@@ -13,11 +13,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private WebView webView;
-    private WebViewAssetLoader assetLoader;
     private TextView diagnosticOverlay;
     private static final String PREFS_NAME = "starter_prefs";
 
@@ -44,6 +42,8 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowContentAccess(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(true);
+        settings.setAllowUniversalAccessFromFileURLs(true);
         settings.setSupportZoom(false);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
@@ -52,24 +52,16 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
 
-        assetLoader = new WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-            .build();
-
         webView.setWebViewClient(new WebViewClient() {
-            @SuppressLint("NewApi")
             @Override
-            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-                // Use Response-based method and convert to WebResourceResponse
-                WebViewAssetLoader.Response response = assetLoader.shouldInterceptRequest(request);
-                if (response != null) {
-                    return new android.webkit.WebResourceResponse(
-                        response.mimeType,
-                        response.encoding,
-                        response.inputStream
-                    );
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                // Rewrite https://appassets.androidplatform.net/assets/ to file:///android_asset/
+                if (url.startsWith("https://appassets.androidplatform.net/assets/")) {
+                    String assetPath = url.substring("https://appassets.androidplatform.net/assets/".length());
+                    view.loadUrl("file:///android_asset/" + assetPath);
+                    return true;
                 }
-                return super.shouldInterceptRequest(view, request);
+                return false;
             }
         });
 
@@ -96,7 +88,8 @@ public class MainActivity extends Activity {
         container.addView(diagnosticOverlay);
         setContentView(container);
 
-        webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        // Load the main HTML file from assets
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     private void showDiagnostic(String message) {
