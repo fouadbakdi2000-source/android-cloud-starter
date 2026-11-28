@@ -109,8 +109,8 @@ class MainActivity : Activity() {
     class AndroidBridge {
         @android.webkit.JavascriptInterface
         fun saveData(key: String, value: String): Boolean {
+            val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             return try {
-                val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
                 prefs.edit().putString(key, value).apply()
                 true
             } catch (e: Exception) {
@@ -127,8 +127,8 @@ class MainActivity : Activity() {
 
         @android.webkit.JavascriptInterface
         fun clearData(key: String): Boolean {
+            val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             return try {
-                val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
                 prefs.edit().remove(key).apply()
                 true
             } catch (e: Exception) {
