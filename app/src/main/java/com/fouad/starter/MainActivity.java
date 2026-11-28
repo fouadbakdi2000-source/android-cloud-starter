@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
@@ -61,21 +60,7 @@ public class MainActivity extends Activity {
             @SuppressLint("NewApi")
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-                // Use deprecated Uri-based method for compatibility with androidx.webkit:1.12.1
-                WebViewAssetLoader.Response response = assetLoader.shouldInterceptRequest(view, request.getUri());
-                if (response != null) {
-                    return new android.webkit.WebResourceResponse(
-                        response.getMimeType(),
-                        response.getEncoding(),
-                        response.getInputStream()
-                    ) {
-                        @Override
-                        public java.util.Map<String, String> getResponseHeaders() {
-                            return java.util.Collections.singletonMap("Access-Control-Allow-Origin", "*");
-                        }
-                    };
-                }
-                return super.shouldInterceptRequest(view, request);
+                return assetLoader.shouldInterceptRequest(request);
             }
         });
 
