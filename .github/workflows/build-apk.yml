@@ -74,8 +74,8 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -keystore signing/release.keystore \
-            -storepass ${{ secrets.KEYSTORE_PASSWORD }} \
-            -keypass ${{ secrets.KEY_PASSWORD }} \
+            -storepass "${{ secrets.KEYSTORE_PASSWORD }}" \
+            -keypass "${{ secrets.KEY_PASSWORD }}" \
             -dname "CN=Android Cloud Starter, OU=Engineering, O=Fouad Bakdi, L=Algiers, ST=Algiers, C=DZ" \
             -noprompt
           echo "keystore_path=signing/release.keystore" >> $GITHUB_OUTPUT
@@ -85,15 +85,20 @@ jobs:
 
       - name: Configure Gradle Signing
         run: |
-          cat >> app/build.gradle.kts << 'EOF'
+          cat > signing/config.gradle.kts << 'EOF'
+import org.gradle.api.Project
 
-android {
-    signingConfigs {
-        create("release") {
+(val project: Project) -> {
+    project.afterEvaluate {
+        val android = project.extensions.getByType<com.android.build.api.dsl.BaseAppModuleExtension>("android")
+        android.signingConfigs.create("release") {
             storeFile = file("../signing/release.keystore")
             storePassword = System.getenv("KEYSTORE_PASSWORD")
             keyAlias = "release"
             keyPassword = System.getenv("KEY_PASSWORD")
+        }
+        android.buildTypes.getByName("release") {
+            signingConfig = android.signingConfigs.getByName("release")
         }
     }
 }
@@ -106,7 +111,7 @@ EOF
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Build Release APK & AAB
-        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace -PsigningConfig=signing/config.gradle.kts
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
