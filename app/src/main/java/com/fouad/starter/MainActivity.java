@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
@@ -61,8 +60,8 @@ public class MainActivity extends Activity {
             @SuppressLint("NewApi")
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-                // Use deprecated Uri-based method for compatibility with androidx.webkit
-                return assetLoader.shouldInterceptRequest(request.getUri());
+                // Use modern WebResourceRequest-based method (not deprecated Uri)
+                return assetLoader.shouldInterceptRequest(request);
             }
         });
 
