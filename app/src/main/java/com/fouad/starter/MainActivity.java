@@ -60,7 +60,7 @@ public class MainActivity extends Activity {
             @SuppressLint("NewApi")
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest request) {
-                // Use modern WebResourceRequest-based method (not deprecated Uri)
+                // Use modern WebResourceRequest-based method
                 return assetLoader.shouldInterceptRequest(request);
             }
         });
