@@ -49,35 +49,10 @@ class MainActivity : Activity() {
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         settings.mediaPlaybackRequiresUserGesture = false
 
-        webView.addJavascriptInterface(AndroidBridge(this), "AndroidBridge")
+        webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
 
         assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
-            .addPathHandler("/assets/", object : WebViewAssetLoader.PathHandler() {
-                @SuppressLint("NewApi")
-                override fun handleRequest(request: WebViewAssetLoader.Request): WebViewAssetLoader.Response? {
-                    val path = request.requestUri.path
-                    val assetPath = if (path.startsWith("/assets/")) path.substring(8) else path
-                    return try {
-                        val inputStream = assets.open(assetPath)
-                        val mimeType = when {
-                            assetPath.endsWith(".html") -> "text/html; charset=utf-8"
-                            assetPath.endsWith(".js") -> "application/javascript; charset=utf-8"
-                            assetPath.endsWith(".css") -> "text/css; charset=utf-8"
-                            assetPath.endsWith(".json") -> "application/json; charset=utf-8"
-                            assetPath.endsWith(".png") -> "image/png"
-                            assetPath.endsWith(".jpg") || assetPath.endsWith(".jpeg") -> "image/jpeg"
-                            assetPath.endsWith(".svg") -> "image/svg+xml"
-                            assetPath.endsWith(".wasm") -> "application/wasm"
-                            assetPath.endsWith(".glb") || assetPath.endsWith(".gltf") -> "model/gltf-binary"
-                            else -> "application/octet-stream"
-                        }
-                        WebViewAssetLoader.Response(mimeType, inputStream)
-                    } catch (e: Exception) {
-                        null
-                    }
-                }
-            })
             .build()
 
         webView.webViewClient = object : WebViewClient() {
@@ -94,11 +69,6 @@ class MainActivity : Activity() {
                     }
                 }
                 return super.shouldInterceptRequest(view, request)
-            }
-
-            override fun shouldInterceptRequest(view: WebView, url: String): android.webkit.WebResourceResponse? {
-                val request = android.webkit.WebResourceRequest { url }
-                return shouldInterceptRequest(view, request)
             }
         }
 
@@ -136,14 +106,11 @@ class MainActivity : Activity() {
         diagnosticOverlay.postDelayed({ diagnosticOverlay.visibility = android.view.View.GONE }, 8000)
     }
 
-    inner class AndroidBridge @JvmOverloads constructor(
-        private val context: Context
-    ) {
-        private val prefs: SharedPreferences by lazy { context.getSharedPreferences(prefsName, Context.MODE_PRIVATE) }
-
-        @JavascriptInterface
+    class AndroidBridge {
+        @android.webkit.JavascriptInterface
         fun saveData(key: String, value: String): Boolean {
             return try {
+                val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
                 prefs.edit().putString(key, value).apply()
                 true
             } catch (e: Exception) {
@@ -152,14 +119,16 @@ class MainActivity : Activity() {
             }
         }
 
-        @JavascriptInterface
+        @android.webkit.JavascriptInterface
         fun loadData(key: String): String {
+            val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             return prefs.getString(key, "") ?: ""
         }
 
-        @JavascriptInterface
+        @android.webkit.JavascriptInterface
         fun clearData(key: String): Boolean {
             return try {
+                val prefs = getSharedPreferences(prefsName, Context.MODE_PRIVATE)
                 prefs.edit().remove(key).apply()
                 true
             } catch (e: Exception) {
@@ -168,9 +137,9 @@ class MainActivity : Activity() {
             }
         }
 
-        @JavascriptInterface
+        @android.webkit.JavascriptInterface
         fun getAppInfo(): String {
-            return "{\"package\": \"${context.packageName}\", \"version\": \"1.0.0\"}"
+            return "{\"package\": \"${packageName}\", \"version\": \"1.0.0\"}"
         }
     }
 
