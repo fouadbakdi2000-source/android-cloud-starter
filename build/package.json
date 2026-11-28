@@ -1,0 +1,16 @@
+{
+  "name": "android-cloud-starter-visual-test",
+  "version": "1.0.0",
+  "description": "Visual testing for Android Cloud Starter template",
+  "main": "visual-test.mjs",
+  "type": "module",
+  "scripts": {
+    "test": "node visual-test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

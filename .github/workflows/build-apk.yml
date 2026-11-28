@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -40,14 +40,14 @@ jobs:
       - name: Setup Node.js for visual test
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
+          cache-dependency-path: build/package-lock.json
 
       - name: Install Playwright dependencies
         run: |
           cd build
-          npm init -y
-          npm install playwright@latest
+          npm ci
           npx playwright install --with-deps chromium
 
       - name: Run Visual Test

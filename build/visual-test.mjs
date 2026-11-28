@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const ASSETS_DIR = join(__dirname, '..', 'app', 'src', 'main', 'assets');
@@ -104,6 +104,11 @@ async function runVisualTest() {
     // Check button overlap
     const overlapResult = await page.evaluate(() => window.checkButtonOverlap());
     console.log('[VisualTest] Button overlap check:', JSON.stringify(overlapResult));
+
+    // Ensure output directory exists
+    if (!existsSync(OUTPUT_DIR)) {
+        mkdirSync(OUTPUT_DIR, { recursive: true });
+    }
 
     // Take screenshot
     await page.screenshot({ path: SCREENSHOT_PATH, fullPage: true });
