@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application") version "8.7.0"
-    id("org.jetbrains.kotlin.android") version "1.9.22"
 }
 
 android {
@@ -42,9 +41,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     buildFeatures {
         viewBinding = true
     }
@@ -52,6 +48,5 @@ android {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.22")
+    implementation("androidx.core:core:1.13.1")
 }
