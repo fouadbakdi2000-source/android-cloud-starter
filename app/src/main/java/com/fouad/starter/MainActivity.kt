@@ -8,35 +8,29 @@ import android.os.Bundle
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
-import android.webkit.WebGLRenderingContext
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewAssetLoader
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.webkit.WebViewCompat
-import androidx.webkit.WebViewFeature
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var assetLoader: WebViewAssetLoader
     private lateinit var diagnosticOverlay: TextView
     private val prefsName = "starter_prefs"
-    private val prefsKey = "saved_data"
 
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Full-screen container
         val container = FrameLayout(this)
         container.layoutParams = FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
             FrameLayout.LayoutParams.MATCH_PARENT
         )
 
-        // WebView setup
         webView = WebView(this)
         webView.layoutParams = FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
@@ -55,15 +49,8 @@ class MainActivity : Activity() {
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
         settings.mediaPlaybackRequiresUserGesture = false
 
-        // WebGL & hardware acceleration
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_GL)) {
-            WebViewCompat.setWebGLRenderingContext(webView, WebGLRenderingContext.WEBGL2)
-        }
-
-        // JavaScript Bridge
         webView.addJavascriptInterface(AndroidBridge(this), "AndroidBridge")
 
-        // Asset Loader for https://appassets.androidplatform.net/assets/
         assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .addPathHandler("/assets/", object : WebViewAssetLoader.PathHandler() {
@@ -98,7 +85,6 @@ class MainActivity : Activity() {
             override fun shouldInterceptRequest(view: WebView, request: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? {
                 val response = assetLoader.shouldInterceptRequest(request)
                 if (response != null) {
-                    // Add CORS header
                     return android.webkit.WebResourceResponse(
                         response.mimeType,
                         response.encoding,
@@ -127,7 +113,6 @@ class MainActivity : Activity() {
             }
         }
 
-        // Diagnostic overlay
         diagnosticOverlay = TextView(this).apply {
             setTextColor(0xFFFFFFFF.toInt())
             setBackgroundColor(0xCC000000.toInt())
@@ -142,7 +127,6 @@ class MainActivity : Activity() {
         container.addView(diagnosticOverlay)
         setContentView(container)
 
-        // Load the app
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
     }
 
