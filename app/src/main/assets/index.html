@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1E3A8A">
+    <title>Android Cloud Starter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --bg: #0A0F1A;
+            --fg: #E8EEF4;
+            --accent: #3B82F6;
+            --accent-dim: #1E3A8A;
+            --card: #111827;
+            --border: #1F2A3E;
+            --success: #10B981;
+            --warn: #F59E0B;
+            --danger: #EF4444;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            touch-action: manipulation;
+        }
+        #app {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Diagnostic Bar */
+        .diagnostic-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(90deg, var(--accent-dim) 0%, #0F172A 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .diagnostic-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .diagnostic-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .status-indicator::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .fps-counter {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'SF Mono', 'Fira Code', 'Monospace';
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .fps-value {
+            min-width: 36px;
+            text-align: right;
+        }
+        .fps-value.warning { color: var(--warn); }
+        .fps-value.danger { color: var(--danger); }
+        /* Resolution Buttons */
+        .res-btn {
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--card);
+            color: var(--fg);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            min-height: 36px;
+            min-width: 64px;
+        }
+        .res-btn:hover, .res-btn:active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+        }
+        .res-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 20px;
+            text-align: center;
+        }
+        .logo {
+            width: 96px;
+            height: 96px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 8px 24px rgba(59, 130, 246, 0.4));
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        h1 {
+            font-size: clamp(24px, 6vw, 32px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            color: #94A3B8;
+            font-size: clamp(14px, 3.5vw, 16px);
+            margin-bottom: 32px;
+            max-width: 280px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 320px;
+            width: 100%;
+        }
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:active {
+            transform: scale(0.98);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+        .feature-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .feature-desc {
+            font-size: 11px;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+        /* Canvas for WebGL test */
+        #webgl-canvas {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .logo { animation: none; }
+            .status-indicator::before { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="diagnostic-bar" role="status" aria-live="polite">
+            <div class="diagnostic-left">
+                <div class="status-indicator" id="engine-status">Engine Ready</div>
+                <div class="fps-counter">
+                    <span>FPS</span>
+                    <span class="fps-value" id="fps-value">60</span>
+                </div>
+            </div>
+            <div class="diagnostic-right">
+                <button class="res-btn active" data-scale="1.0" aria-label="1x Resolution" id="res-1x">1.0x</button>
+                <button class="res-btn" data-scale="0.75" aria-label="0.75x Resolution" id="res-75">0.75x</button>
+                <button class="res-btn" data-scale="0.5" aria-label="0.5x Resolution" id="res-50">0.5x</button>
+            </div>
+        </div>
+        <main class="main-content">
+            <svg class="logo" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="54" cy="54" r="54" fill="#1E3A8A"/>
+                <circle cx="54" cy="54" r="36" fill="#3B82F6"/>
+                <path d="M38 30L74 54L38 78Z" fill="white"/>
+                <circle cx="24" cy="28" r="4" fill="#60A5FA"/>
+                <circle cx="84" cy="28" r="4" fill="#60A5FA"/>
+                <circle cx="24" cy="88" r="4" fill="#60A5FA"/>
+                <circle cx="84" cy="88" r="4" fill="#60A5FA"/>
+            </svg>
+            <h1>Android Cloud Starter</h1>
+            <p class="subtitle">WebView + WebGL + JS Bridge — Built for Cloud CI</p>
+            <div class="feature-grid" id="features">
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    <div class="feature-title">WebViewAssetLoader</div>
+                    <div class="feature-desc">Secure HTTPS asset loading</div>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/><path d="M12 22V12"/></svg>
+                    <div class="feature-title">WebGL & Hardware</div>
+                    <div class="feature-desc">LAYER_TYPE_HARDWARE enabled</div>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <div class="feature-title">JS Bridge</div>
+                    <div class="feature-desc">SharedPreferences save/load</div>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <div class="feature-title">Error Overlay</div>
+                    <div class="feature-desc">Console errors on screen</div>
+                </div>
+            </div>
+        </main>
+        <canvas id="webgl-canvas" aria-label="WebGL test canvas"></canvas>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

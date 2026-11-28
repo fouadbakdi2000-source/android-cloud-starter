@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M54,0C24.23,0 0,24.23 0,54s24.23,54 54,54 54,-24.23 54,-54S83.77,0 54,0Z" />
+    <!-- Inner accent circle -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M54,18C34.12,18 18,34.12 18,54s16.12,36 36,36 36,-16.12 36,-36S73.88,18 54,18Z" />
+    <!-- Play/Forward triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,30L74,54L38,78Z" />
+    <!-- Small dots for tech feel -->
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M24,24C26.21,24 28,25.79 28,28S26.21,32 24,32 20,30.21 20,28 21.79,24 24,24Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M84,24C86.21,24 88,25.79 88,28S86.21,32 84,32 80,30.21 80,28 81.79,24 84,24Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M24,84C26.21,84 28,85.79 28,88S26.21,92 24,92 20,90.21 20,88 21.79,84 24,84Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M84,84C86.21,84 88,85.79 88,88S86.21,92 84,92 80,90.21 80,88 81.79,84 84,84Z" />
+</vector>
