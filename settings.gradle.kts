@@ -6,5 +6,10 @@ pluginManagement {
     }
 }
 
+repositories {
+    google()
+    mavenCentral()
+}
+
 rootProject.name = "AndroidCloudStarter"
 include(":app")
